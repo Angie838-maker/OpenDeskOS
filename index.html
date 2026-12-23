@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="OpenDesk OS - A desktop environment for Chromebooks">
+  <title>OpenDesk OS</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+  <main class="desktop">
+
+    <header class="desktop-icons">
+      <button class="desktop-icon" onclick="openApp('files')">
+        <span class="icon">📁</span>
+        <span>File Manager</span>
+      </button>
+
+      <button class="desktop-icon" onclick="openApp('office')">
+        <span class="icon">📄</span>
+        <span>Office Centre</span>
+      </button>
+
+      <button class="desktop-icon" onclick="openApp('settings')">
+        <span class="icon">⚙️</span>
+        <span>Settings</span>
+      </button>
+    </header>
+
+    <section class="welcome">
+      <div class="welcome-logo">◈</div>
+      <p class="welcome-label">YOUR DESKTOP EXPERIENCE</p>
+      <h1>Welcome to OpenDesk</h1>
+      <p class="welcome-description">
+        A new way to experience your Chromebook.
+        Your workspace, your applications, your control.
+      </p>
+      <button class="primary-button" onclick="openApp('files')">
+        Explore OpenDesk
+      </button>
+    </section>
+
+    <section id="app-window" class="app-window hidden">
+      <div class="window-header">
+        <div class="window-heading">
+          <span id="window-icon">📁</span>
+          <span id="window-title">Application</span>
+        </div>
+        <button class="close-button" onclick="closeApp()">✕</button>
+      </div>
+      <div id="window-content" class="window-content"></div>
+    </section>
+
+    <nav id="start-menu" class="start-menu hidden">
+      <h2>OpenDesk</h2>
+      <p class="menu-subtitle">Your applications</p>
+      <button onclick="openApp('files')">📁 File Manager</button>
+      <button onclick="openApp('office')">📄 Office Centre</button>
+      <button onclick="openApp('settings')">⚙️ Settings</button>
+      <div class="menu-footer">OpenDesk OS</div>
+    </nav>
+
+    <footer class="taskbar">
+      <button class="start-button" onclick="toggleStart()">
+        ◈ Start
+      </button>
+
+      <div class="taskbar-center">
+        <span>OpenDesk OS</span>
+      </div>
+
+      <div class="system-tray">
+        <span>🌐</span>
+        <div class="clock-area">
+          <span id="clock">00:00</span>
+          <span id="date"></span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .catch(error => console.log("Offline setup:", error));
+      });
+    }
+  </script>
+</body>
+</html>

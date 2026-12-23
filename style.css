@@ -1,0 +1,388 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: white;
+  overflow: hidden;
+  background: #101827;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.desktop {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 75% 25%, #164e63 0%, transparent 45%),
+    radial-gradient(ellipse at 20% 80%, #1e3a8a 0%, transparent 48%),
+    linear-gradient(135deg, #0f172a, #101827 65%, #172554);
+}
+
+/* Desktop icons */
+
+.desktop-icons {
+  position: absolute;
+  top: 18px;
+  left: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 2;
+}
+
+.desktop-icon {
+  width: 92px;
+  min-height: 76px;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: white;
+  background: transparent;
+  font-size: 12px;
+}
+
+.desktop-icon:active,
+.desktop-icon:hover {
+  background: #ffffff20;
+  border-color: #ffffff30;
+}
+
+.desktop-icon .icon {
+  font-size: 31px;
+}
+
+/* Welcome section */
+
+.welcome {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90%, 470px);
+  padding: 25px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.welcome-logo {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #2563eb;
+  border: 1px solid #60a5fa;
+  border-radius: 19px;
+  font-size: 37px;
+  box-shadow: 0 10px 35px #0005;
+}
+
+.welcome-label {
+  color: #93c5fd;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.welcome h1 {
+  font-size: clamp(25px, 6vw, 36px);
+  line-height: 1.35;
+  margin: 0;
+}
+
+.welcome-description {
+  max-width: 360px;
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.primary-button {
+  background: #2563eb;
+  color: white;
+  border: 1px solid #60a5fa;
+  border-radius: 9px;
+  padding: 14px 25px;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.primary-button:hover {
+  background: #1d4ed8;
+}
+
+/* Application windows */
+
+.app-window {
+  position: absolute;
+  z-index: 5;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 650px);
+  height: min(70%, 520px);
+  min-height: 260px;
+  background: #f8fafc;
+  color: #111827;
+  border: 1px solid #94a3b8;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 15px 50px #0008;
+}
+
+.window-header {
+  height: 48px;
+  padding: 0 13px;
+  background: #1e293b;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.window-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.close-button {
+  width: 34px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  background: #dc2626;
+  font-size: 17px;
+}
+
+.close-button:hover {
+  background: #b91c1c;
+}
+
+.window-content {
+  height: calc(100% - 48px);
+  overflow-y: auto;
+  padding: 22px;
+  color: #1e293b;
+}
+
+.window-content h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.window-content p {
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+.app-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 15px;
+  margin-top: 12px;
+}
+
+.app-card strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.app-card p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Start menu */
+
+.start-menu {
+  position: absolute;
+  z-index: 10;
+  bottom: 65px;
+  left: 10px;
+  width: min(280px, calc(100% - 20px));
+  padding: 20px;
+  background: #172554f5;
+  border: 1px solid #475569;
+  border-radius: 13px;
+  box-shadow: 0 12px 35px #0008;
+  backdrop-filter: blur(15px);
+}
+
+.start-menu h2 {
+  font-size: 21px;
+  margin-bottom: 5px;
+}
+
+.menu-subtitle {
+  color: #cbd5e1;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.start-menu button {
+  width: 100%;
+  display: block;
+  padding: 13px;
+  margin-bottom: 8px;
+  text-align: left;
+  color: white;
+  background: #ffffff14;
+  border: 1px solid #ffffff18;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.start-menu button:hover {
+  background: #ffffff30;
+}
+
+.menu-footer {
+  border-top: 1px solid #ffffff25;
+  margin-top: 14px;
+  padding-top: 13px;
+  color: #cbd5e1;
+  font-size: 11px;
+}
+
+/* Taskbar */
+
+.taskbar {
+  position: absolute;
+  z-index: 8;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 56px;
+  padding: 0 12px;
+  background: #0f172af2;
+  border-top: 1px solid #ffffff25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(15px);
+}
+
+.start-button {
+  padding: 10px 15px;
+  background: #2563eb;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.start-button:hover {
+  background: #1d4ed8;
+}
+
+.taskbar-center {
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.system-tray {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.clock-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+#clock {
+  font-size: 12px;
+}
+
+#date {
+  color: #cbd5e1;
+  font-size: 10px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Mobile layout */
+
+@media (max-width: 500px) {
+  .desktop-icons {
+    top: 10px;
+    left: 8px;
+    gap: 10px;
+  }
+
+  .desktop-icon {
+    width: 82px;
+    min-height: 68px;
+    font-size: 11px;
+  }
+
+  .desktop-icon .icon {
+    font-size: 27px;
+  }
+
+  .welcome {
+    top: 49%;
+    width: 92%;
+    gap: 15px;
+    padding: 15px 10px;
+  }
+
+  .welcome-logo {
+    width: 55px;
+    height: 55px;
+    font-size: 31px;
+  }
+
+  .welcome-description {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .app-window {
+    top: 9%;
+    width: 94%;
+    height: 76%;
+  }
+
+  .taskbar-center {
+    display: none;
+  }
+
+  .taskbar {
+    padding: 0 10px;
+  }
+}
